@@ -42,6 +42,6 @@ cd DTT && python3 -m http.server 8080
 Branch `main`, Root, `.nojekyll` vorhanden. Live: https://b777-7ao.github.io/DTT/
 
 ## Vor dem Livegang
-- Impressum, Datenschutz, AGB mit echten Texten füllen (`pages/legal.html`, `privacy.html`, `terms.html`).
+- Impressum, Datenschutz und AGB (Stand Februar 2025) rechtlich prüfen lassen.
 - Kontaktformular an E-Mail anbinden.
 - Bildrechte für Silvelox-Fotos bestätigen.
