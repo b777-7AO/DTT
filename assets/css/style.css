@@ -106,10 +106,11 @@ h2.section-title { font-size: clamp(1.85rem, 3.1vw, 2.7rem); font-weight: 600; l
    ============================================================ */
 .topbar { background: var(--navy); color: #c9d1e3; font-size: .84rem; }
 .topbar .container { display: flex; align-items: center; gap: .9rem; height: 38px; }
-.topbar-item { display: inline-flex; align-items: center; gap: .45rem; color: #c9d1e3; }
+.topbar-item { display: inline-flex; align-items: center; gap: .45rem; color: #c9d1e3; white-space: nowrap; }
 .topbar a:hover { color: var(--white); }
 .topbar-sep { color: #5d6882; }
 .topbar-mail { margin-left: auto; }
+.topbar-hours-short { display: none; }
 
 header.site-header {
   position: sticky; top: 0; z-index: 100;
@@ -163,7 +164,7 @@ nav.main-nav > ul > li > a:hover::after, nav.main-nav > ul > li.active > a::afte
    ============================================================ */
 .hero {
   position: relative; min-height: 600px; height: 72vh; max-height: 820px;
-  background: #1f2a44 url("../img/hero.jpg") center / cover no-repeat;
+  background: #1f2a44 url("../img/hero.webp") center / cover no-repeat;
   display: flex; align-items: center;
 }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(260deg, rgba(0,14,40,.38), rgba(0,14,40,.04) 60%); pointer-events: none; }
@@ -506,9 +507,9 @@ footer.site-footer { background: var(--navy); color: rgba(255,255,255,.72); }
   .header-cta { display: none; }
   .hamburger { display: grid; }
   .header-tools { margin-left: auto; }
-  nav.main-nav { position: fixed; left: 0; right: 0; top: 122px; background: #fff; border-bottom: 1px solid var(--line);
-    transform: translateY(-120%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; max-height: calc(100vh - 122px); overflow-y: auto; box-shadow: var(--shadow); }
-  nav.main-nav.open { transform: translateY(0); visibility: visible; transition: transform .3s var(--ease), visibility 0s; }
+  nav.main-nav { position: absolute; left: 0; right: 0; top: 100%; /* directly below the header, scrolled or not */ background: #fff; border-bottom: 1px solid var(--line);
+    opacity: 0; transform: translateY(-8px); visibility: hidden; transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s .2s; max-height: calc(100vh - 122px); overflow-y: auto; box-shadow: var(--shadow); }
+  nav.main-nav.open { opacity: 1; transform: none; visibility: visible; transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s; }
   nav.main-nav > ul { flex-direction: column; align-items: stretch; padding: .6rem 1.2rem 1.4rem; gap: 0; }
   nav.main-nav > ul > li > a { padding: .95rem .2rem; font-size: 1.08rem; border-bottom: 1px solid var(--line); }
   nav.main-nav > ul > li > a::after { display: none; }
@@ -543,6 +544,8 @@ footer.site-footer { background: var(--navy); color: rgba(255,255,255,.72); }
   .service-grid { gap: 1.6rem; }
   .refs, .ig-strip { grid-template-columns: repeat(2, 1fr); }
   .topbar .container { font-size: .8rem; }
+  .topbar-hours { display: none; }
+  .topbar-hours-short { display: inline-flex; }
   .logo-img { height: 44px; }
   .hero { padding: 1.4rem 0 2.2rem; min-height: 0; align-items: flex-end; }
   .hero::after { background: linear-gradient(180deg, rgba(0,14,40,.1), rgba(0,14,40,.55)); }
@@ -572,7 +575,7 @@ footer.site-footer { background: var(--navy); color: rgba(255,255,255,.72); }
    ============================================================ */
 @media (max-width: 760px) {
   .hero { display: block; height: auto; min-height: 0; max-height: none; padding: 0; background: none; }
-  .hero::before { content: ""; display: block; height: 64vw; background: #1f2a44 url("../img/hero.jpg") center 40% / cover no-repeat; }
+  .hero::before { content: ""; display: block; height: 64vw; background: #1f2a44 url("../img/hero.webp") center 40% / cover no-repeat; }
   .hero::after { display: none; }
   .hero .container { display: block; padding: 0; }
   .hero-card { margin: 0; max-width: none; box-shadow: none; border-top: 3px solid var(--primary); padding: 1.1rem 20px 1.3rem; }
